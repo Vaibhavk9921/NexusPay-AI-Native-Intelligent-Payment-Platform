@@ -719,7 +719,7 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 <div align="center">
 
-**Built with ☕ Java 21, 🤖 Claude AI, and 1000% dedication**
+**Built with ☕ Java 21**
 
 *NexusPay — Where financial intelligence meets engineering excellence*
 
