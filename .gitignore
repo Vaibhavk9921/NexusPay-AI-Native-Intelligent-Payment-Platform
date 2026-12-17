@@ -1,0 +1,11 @@
+# D:\Nexuspay\.gitignore
+.metadata/
+.gradle/
+build/
+bin/
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+.env
