@@ -2,4 +2,4 @@ rootProject.name = 'nexuspay'
 
 include 'nexuspay-common'
 include 'nexuspay-gateway'
-// Later phases add: gateway, account-service, payment-service, etc.
+include 'nexuspay-auth-service'
