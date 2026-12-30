@@ -1,6 +1,6 @@
 package com.nexuspay.gateway.config;
 
-import java.util.Optional;
+import java.security.Principal;
 
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
 import org.springframework.context.annotation.Bean;
@@ -11,12 +11,11 @@ import reactor.core.publisher.Mono;
 @Configuration
 public class RateLimitConfig {
 
-    /** Rate-limit key = client IP. In Step B we switch to the authenticated merchant ID. */
+    /** Rate-limit key = authenticated client (JWT subject = client_id). */
     @Bean
     public KeyResolver clientKeyResolver() {
-        return exchange -> Mono.just(
-                Optional.ofNullable(exchange.getRequest().getRemoteAddress())
-                        .map(addr -> addr.getAddress().getHostAddress())
-                        .orElse("unknown"));
+        return exchange -> exchange.getPrincipal()
+                .map(Principal::getName)
+                .switchIfEmpty(Mono.just("anonymous"));
     }
 }
